@@ -1,12 +1,12 @@
 # Originally adapted from https://stribika.github.io/2015/01/04/secure-secure-shell.html
-# Use mlkam768 PQ suite when possible, otherwise NIST 384-bit curve is
-# acceptable for backwards compatibility.
+# Use mlkam768 PQ suite when possible, otherwise NIST {384,521}-bit
+# curves are # acceptable for backwards compatibility.
 AcceptEnv LANG LC_*
 ChallengeResponseAuthentication no
 Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com
 HostKey /etc/ssh/ssh_host_mldsa44_ed25519_key
 HostKeyAlgorithms ssh-mldsa44-ed25519
-KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,ecdh-sha2-nistp384
+KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,ecdh-sha2-nistp521,ecdh-sha2-nistp384
 LoginGraceTime 15
 MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com
 PrintMotd no
