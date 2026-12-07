@@ -349,15 +349,15 @@ ${FAKE_ROOT}/etc/smokeping/config : smokeping-config
 	echo "rcctl -d restart smokeping_fcgi" \
 	  >> ${FAKE_ROOT}/tmp/load-payload-commands
 
-${FAKE_ROOT}/etc/ssh/ssh_config : ssh_config
+${FAKE_ROOT}/etc/ssh/ssh_config : ../openbsd-skel/ssh_config
 	doas install -o root -g wheel -m 0644 \
-	  ssh_config ${FAKE_ROOT}/etc/ssh/ssh_config
+	  ../openbsd-skel/ssh_config ${FAKE_ROOT}/etc/ssh/ssh_config
 
-${FAKE_ROOT}/etc/ssh/sshd_config : sshd_config
+${FAKE_ROOT}/etc/ssh/sshd_config : ../openbsd-skel/sshd_config
 	echo "sshd -tf etc/ssh/sshd_config" \
 	  >> ${FAKE_ROOT}/tmp/test-payload-commands
 	doas install -o root -g wheel -m 0644 \
-	  sshd_config ${FAKE_ROOT}/etc/ssh/sshd_config
+	  ../openbsd-skel/sshd_config ${FAKE_ROOT}/etc/ssh/sshd_config
 	echo "rcctl -d reload sshd" \
 	  >> ${FAKE_ROOT}/tmp/load-payload-commands
 
