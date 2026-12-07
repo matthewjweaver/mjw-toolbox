@@ -57,6 +57,7 @@ sietchtabr: fakeroot \
   ${FAKE_ROOT}/etc/dhcpd.conf \
   ${FAKE_ROOT}/etc/doas.conf \
   ${FAKE_ROOT}/etc/exports \
+  ${FAKE_ROOT}/etc/hostname.bridge223 \
   ${FAKE_ROOT}/etc/hostname.bridge42 \
   ${FAKE_ROOT}/etc/hostname.em1 \
   ${FAKE_ROOT}/etc/hostname.enc1 \
@@ -146,6 +147,10 @@ ${FAKE_ROOT}/etc/doas.conf : doas.conf
 ${FAKE_ROOT}/etc/exports : exports
 	doas install -o root -g wheel -m 0644 \
 	  exports ${FAKE_ROOT}/etc/exports
+
+${FAKE_ROOT}/etc/hostname.bridge223 : hostname.bridge223
+	doas install -o root -g wheel -m 0640 \
+	  hostname.bridge223 ${FAKE_ROOT}/etc/hostname.bridge223
 
 ${FAKE_ROOT}/etc/hostname.bridge42 : hostname.bridge42
 	doas install -o root -g wheel -m 0640 \
@@ -349,8 +354,12 @@ ${FAKE_ROOT}/etc/ssh/ssh_config : ssh_config
 	  ssh_config ${FAKE_ROOT}/etc/ssh/ssh_config
 
 ${FAKE_ROOT}/etc/ssh/sshd_config : sshd_config
+	echo "sshd -tf etc/ssh/sshd_config" \
+	  >> ${FAKE_ROOT}/tmp/test-payload-commands
 	doas install -o root -g wheel -m 0644 \
 	  sshd_config ${FAKE_ROOT}/etc/ssh/sshd_config
+	echo "rcctl -d reload sshd" \
+	  >> ${FAKE_ROOT}/tmp/load-payload-commands
 
 ${FAKE_ROOT}/etc/syslog.conf : syslog.conf
 	doas install -o root -g wheel -m 0644 \
