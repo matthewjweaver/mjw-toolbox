@@ -1,4 +1,4 @@
-# Use PQ suites whenever possible, otherwise NIST 521-bit curve and
+# Use PQ suites whenever possible, otherwise NIST 384-bit curve and
 # 8192-bit DH are acceptable for backwards compatibility.
 Compression  yes
 ControlMaster auto
@@ -12,8 +12,8 @@ KeepAlive  yes
 Protocol  2
 
 Host *
-  KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,ecdh-sha2-nistp521,diffie-hellman-group18-sha512
+  KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,ecdh-sha2-nistp384,diffie-hellman-group18-sha512
   PubkeyAuthentication yes
-  HostKeyAlgorithms ssh-mldsa44-ed25519,ssh-mldsa44-ed25519-cert,ecdsa-sha2-nistp521,ecdsa-sha2-nistp521-cert-v01@openssh.com
+  HostKeyAlgorithms ssh-mldsa44-ed25519,ssh-mldsa44-ed25519-cert,ecdsa-sha2-nistp384,ecdsa-sha2-nistp384-cert-v01@openssh.com
   Ciphers chacha20-poly1305@openssh.com,aes256-gcm@openssh.com
   MACs hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com
