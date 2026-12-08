@@ -77,6 +77,7 @@ sietchtabr: fakeroot \
   ${FAKE_ROOT}/etc/hostname.sec4 \
   ${FAKE_ROOT}/etc/hostname.vlan42 \
   ${FAKE_ROOT}/etc/hostname.vlan666 \
+  ${FAKE_ROOT}/etc/hourly.local \
   ${FAKE_ROOT}/etc/httpd.conf \
   ${FAKE_ROOT}/etc/iked.conf \
   ${FAKE_ROOT}/etc/login.conf \
@@ -227,6 +228,10 @@ ${FAKE_ROOT}/etc/hostname.vlan42 : hostname.vlan42
 ${FAKE_ROOT}/etc/hostname.vlan666 : hostname.vlan666
 	doas install -o root -g wheel -m 0640 \
 	  hostname.vlan666 ${FAKE_ROOT}/etc/hostname.vlan666
+
+${FAKE_ROOT}/etc/hourly.local : hourly.local
+	doas install -o root -g wheel -m 0644 \
+	  hourly.local ${FAKE_ROOT}/etc/hourly.local
 
 ${FAKE_ROOT}/etc/httpd.conf : httpd.conf
 	echo "httpd -nf etc/httpd.conf" \
