@@ -51,26 +51,3 @@ doas -u _unbound unbound-control reload 2>&1 | \
 doas -u _unbound unbound-control load_cache < ${f} 2>&1 > /dev/null
 rm ${f}
 
-
-########################################################################
-# Update OpenBSD mirror, if there is one
-# We update syspatch seperately for reliability, packages sometimes fail
-# on timeouts.
-if [ -d /var/www/htdocs/pub/OpenBSD ]; then
-  cd /var/www/htdocs/pub/OpenBSD/syspatch
-  if /usr/local/bin/rsync --exclude snapshots -av --delete --no-motd \
-    rsync://ftp.usa.openbsd.org/ftp/syspatch/. . 2>&1 | \
-    logger -p "daemon.debug" -t rsync; then
-      logger -p daemon.notice -t rsync "OpenBSD syspatch updated successfully"
-  else
-      logger -p daemon.notice -t rsync "OpenBSD syspatch rsync exited with error";
-  fi
-  cd /var/www/htdocs/pub/OpenBSD/
-  if /usr/local/bin/rsync --exclude snapshots -av --delete --no-motd \
-    rsync://ftp.usa.openbsd.org/ftp . 2>&1 | \
-    logger -p "daemon.debug" -t rsync; then
-      logger -p daemon.notice -t rsync "OpenBSD mirror updated successfully";
-  else
-      logger -p daemon.notice -t rsync "OpenBSD mirror rsync exited with error";
-  fi
-fi
