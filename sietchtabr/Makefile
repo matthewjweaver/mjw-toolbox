@@ -52,6 +52,7 @@ ${FAKE_ROOT}/var/www/htdocs/pfstat :
 
 sietchtabr: fakeroot \
   ${FAKE_ROOT}/etc/acme-client.conf \
+  ${FAKE_ROOT}/etc/acme-renewal \
   ${FAKE_ROOT}/etc/daily.local \
   ${FAKE_ROOT}/etc/dhcp6leased.conf \
   ${FAKE_ROOT}/etc/dhcpd.conf \
@@ -113,8 +114,14 @@ sietchtabr: fakeroot \
   ${FAKE_ROOT}/var/www/htdocs/pfstat/solarized-dark.min.css
 
 ${FAKE_ROOT}/etc/acme-client.conf : acme-client.conf
+	echo "acme-client -nf etc/acme-client.conf" \
+	  >> ${FAKE_ROOT}/tmp/test-payload-commands
 	doas install -o root -g wheel -m 0644 \
 	  acme-client.conf ${FAKE_ROOT}/etc/acme-client.conf
+
+${FAKE_ROOT}/etc/acme-renewal : acme-renewal
+	doas install -o root -g wheel -m 0644 \
+	  acme-renewal ${FAKE_ROOT}/etc/acme-renewal
 
 ${FAKE_ROOT}/etc/daily.local : daily.local
 	doas install -o root -g wheel -m 0644 \
