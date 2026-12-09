@@ -1,0 +1,3 @@
+for d in sietchtabr.nodeless.net hive.nodeless.net; do
+  /usr/sbin/acme-client ${d} && rcctl reload httpd
+done
