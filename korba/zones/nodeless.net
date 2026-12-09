@@ -1,6 +1,6 @@
 $TTL 3600
 @	IN SOA	ns1 named (
-				2026120900  ; serial
+				2026120901  ; serial
 				1800       ; refresh (30 min)
 				300        ; retry (5 min)
 				8467200    ; expire (14 weeks)
@@ -30,14 +30,16 @@ ayat		IN AAAA	2603:b078:54e9::1
 bb3		IN A	45.76.228.43
 bb3		IN AAAA	2001:19f0:5c01:390:5400:3ff:fec5:a456
 ghola		IN CNAME	sietchtabr.nodeless.net.
-h		IN AAAA 2603:b078:4b6b::1
+hive		IN AAAA 2603:b078:4b6b::1
+ha		IN CNAME	hive.nodeless.net.
 korba		IN A	155.138.220.216
 korba		IN AAAA	2001:19f0:5401:d29:5400:2ff:fe9f:b322
+kulon		IN CNAME	hive.nodeless.net.
 ns1		IN A	155.138.220.216
 ns1		IN AAAA	2001:19f0:5401:d29:5400:2ff:fe9f:b323
 sietchumbu	IN A	69.4.102.188
 sietchtabr	IN A	69.4.102.188
-taqwa		IN AAAA	2603:b078:445d:2:211:32ff:fe93:9f45
-kulon		IN CNAME	vpn.grahams.wtf.
+taqwa		IN CNAME	hive.nodeless.net.
+un		IN CNAME	hive.nodeless.net.
 
 nodeless.net.	IN CAA	0 issue "letsencrypt.org"
