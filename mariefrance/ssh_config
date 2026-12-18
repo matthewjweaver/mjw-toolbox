@@ -14,6 +14,11 @@ HashKnownHosts yes
 KeepAlive  yes
 Protocol  2
 
+# GitHub negotiates mlkem768x25519 but (as of 2026-12-18) only offers
+# ed25519/ecdsa-p256/rsa host keys. Must precede Host * (first match wins).
+Host github.com
+    HostKeyAlgorithms ssh-ed25519
+
 Host *
     KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,ecdh-sha2-nistp521,ecdh-sha2-nistp384,diffie-hellman-group18-sha512
     PubkeyAuthentication yes
