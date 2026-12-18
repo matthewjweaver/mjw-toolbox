@@ -54,6 +54,10 @@ pass in  log quick on ixl0 inet \
   from 224.0.0.0/24 to any
 pass out log quick on ixl0 inet \
   from any to 224.0.0.0/24
+pass in  log quick on ixl0 inet6 \
+  from any to ff02::fb
+pass out log quick on ixl0 inet6 \
+  from any to ff02::fb
 
 
 ########################################################################
@@ -62,6 +66,24 @@ pass in  log quick on ixl3 inet \
   from { ixl0:network, ixl3:network } to { ixl0:network, ixl3:network }
 pass out log quick on ixl3 inet \
   from any to ixl3:network
+
+# fwd mdns?
+pass in  log quick on ixl3 inet \
+  proto udp \
+  from any port mdns to any port mdns
+pass out log quick on ixl3 inet \
+  proto udp \
+  from any port mdns to any port mdns
+
+# Pass multicast
+pass in  log quick on ixl3 inet \
+  from 224.0.0.0/24 to any
+pass out log quick on ixl3 inet \
+  from any to 224.0.0.0/24
+pass in  log quick on ixl3 inet6 \
+  from any to ff02::fb
+pass out log quick on ixl3 inet6 \
+  from any to ff02::fb
 
 
 ########################################################################
@@ -163,7 +185,7 @@ pass out log quick on vlan42 inet \
 pass in  log quick on tap0 inet \
   proto udp \
   from tap0:network \
-  to tap0:0 port { syslog, syslog-tls } \
+  to tap0:0 port { domain, syslog, syslog-tls } \
   rdr-to 127.0.0.1
 pass in  log quick on tap0 inet \
   from (tap0:network) to any
